@@ -34,6 +34,12 @@ window.DISCORD = 'https://discord.gg/dcsAHeymNd';
 
 window.POSTS = [
   {
+    slug: 'servr-hosts-and-guests',
+    title: "SERVR's voice rooms: hosts, guests and the record", date: '2026-11-29', tag: 'Update',
+    cover: '/blog/servr-hosts-and-guests/cover.jpg',
+    excerpt: "Hosts run their rooms, guests come and go, and LOGGR now keeps the record: kicks, blocks and hand-overs with the host's name, and who muted who."
+  },
+  {
     slug: 'creatr-update',
     title: 'CREATR: greetings, safe claims and full rooms', date: '2026-11-24', tag: 'Guide',
     cover: '/blog/creatr-update/cover.jpg',

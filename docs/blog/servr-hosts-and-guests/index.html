@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="version" content="v0.53.0-alpha">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>SERVR's voice rooms: hosts, guests and the record | VRX Games</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:ital,wght@0,400;0,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <!-- meta -->
+  <link rel="canonical" href="https://velmarox.com/blog/servr-hosts-and-guests/">
+  <meta name="description" content="Hosts run their rooms, guests come and go, and LOGGR now keeps the record: kicks, blocks and hand-overs with the host's name, and who muted who.">
+  <meta property="og:site_name" content="VRX Games">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://velmarox.com/blog/servr-hosts-and-guests/">
+  <meta property="og:title" content="SERVR's voice rooms: hosts, guests and the record | VRX Games">
+  <meta property="og:description" content="Hosts run their rooms, guests come and go, and LOGGR now keeps the record: kicks, blocks and hand-overs with the host's name, and who muted who.">
+  <meta property="og:image" content="https://velmarox.com/blog/servr-hosts-and-guests/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /meta -->
+</head>
+<body data-page="post" data-slug="servr-hosts-and-guests">
+  <main>
+    <article id="post-content">
+      <p>Today LOGGR and CREATR, two of the bots I run for SERVR, started working together. It started with my husband's idea for how voice chat on the server should work. Here's the idea, then what changed to make it happen. New to CREATR? Start with <a href="/blog/creatr-guide/">How to use CREATR</a>.</p>
+
+      <h2>The idea: hosts and guests</h2>
+      <p>SERVR's voice chat has two kinds of people:</p>
+      <ul>
+        <li>🎙️ <b>VC Hosts</b> make a room with CREATR and run it. They lock it, set a limit, bring in a music bot, and kick or mute anyone who causes trouble.</li>
+        <li>👋 <b>VC Guests</b> drop in and out, with no obligations.</li>
+      </ul>
+      <p>A host's room is their own venue, with their own rules (that's what the <a href="/blog/creatr-update/">room greeting</a> is for). So keeping order inside a room is the host's job, not the admins'. In return, the server keeps a clear record of what hosts do, so nobody has to take anyone's word for what happened.</p>
+      <p>That record is what changed today.</p>
+
+      <h2>Every host action is on the record</h2>
+      <p>LOGGR has a new log, <b>Voice rooms</b>. When a host presses something in their room's controls, CREATR tells LOGGR who did it. Discord's own audit log can't do that: it only sees CREATR's bot account making the change, never the host who pressed the button.</p>
+      <a href="room-log.png"><img src="room-log.png" alt="The room-logs channel: LOGGR posts Room opened, Kicked from a room, Blocked from a room and Room handed over, each with Host, Target, Room and Action."></a>
+      <p>Every entry names the host, who it happened to, the room and the action. The log covers:</p>
+      <ul>
+        <li>🏠 <b>Rooms opening and closing</b>, and why a room closed: it sat empty, or someone deleted it.</li>
+        <li>👢 <b>Kicks</b> with the room's Kick button.</li>
+        <li>⛔ <b>Blocks and unblocks</b>, including whether a blocked person was in the room and got disconnected.</li>
+        <li>👑 <b>Rooms handed over</b> with Transfer, or <b>claimed</b> after the host left.</li>
+        <li>🎛️ <b>Settings changes</b>: lock, hide, lock chat, rename, limit, bitrate, who's permitted, and the greeting.</li>
+      </ul>
+      <a href="room-settings.png"><img src="room-settings.png" alt="A Room settings changed entry listing Locked, User limit 6 and Permitted @Wren, then a Room closed entry: closed after sitting empty for 5 min."></a>
+
+      <h2>Who muted who</h2>
+      <p>Everyone on SERVR can server mute and deafen people, so the question is always who did it. The voice log now says. Mutes, unmutes, deafens and undeafens all name the person who did them, and say so when it was the room's host.</p>
+      <a href="mute-log.png"><img src="mute-log.png" alt="Two Voice moderation entries for Dex in Mara's Room: server muted by Mara, the room host, then server unmuted by Wren."></a>
+
+      <h2>Voice logs know whose room it is</h2>
+      <p>Joins, leaves and moves now say whose room it is. Someone removed with the room's Kick button, or by a block, shows as kicked or blocked by the host instead of just "left".</p>
+      <a href="voice-log.png"><img src="voice-log.png" alt="Voice log: Wren joined Mara's Room (hosted by Mara), then Dex was kicked from Mara's Room by host Mara."></a>
+      <div class="highlight">
+        <b>Hosts: use the Kick button</b>
+        <p>Kick people with <strong>👢 Kick</strong> in your room's controls, not Discord's right-click <strong>Disconnect</strong>. Discord doesn't record who was disconnected, so only the Kick button puts it on the record with your name and theirs. The person you kick also gets a message saying how to make their own room.</p>
+      </div>
+
+      <h2>Less noise in the log</h2>
+      <p>Before, every time CREATR made, changed or closed a room, the log filled up with "Channel changed by CREATR", one line for every permission it touched. Now each of those shows up once, in Voice rooms, with the host's name. Changes people make to rooms by hand in Discord are still logged with their name, like before.</p>
+
+      <h2>For admins</h2>
+      <ul>
+        <li>Give the record its own channel with <code>/loggr route category:rooms channel:#room-logs</code>, or pick a channel for <b>Voice rooms</b> on the <a href="https://loggerdash.web.app">LOGGR dashboard</a>. Otherwise it goes to the main log channel.</li>
+        <li>Each room log can be switched off or recolored like any other log.</li>
+        <li><code>/loggr event</code> is a search box now. LOGGR has 27 kinds of log, more than Discord's lists can show at once, so start typing to find one.</li>
+      </ul>
+
+      <h2>Small fixes</h2>
+      <ul>
+        <li>If deleting an empty room failed, CREATR used to forget the room anyway and leave a channel behind that nothing looked after. Now it stays a CREATR room.</li>
+        <li>A room you never renamed keeps up with your display name. Before, it could get stuck on an old one.</li>
+        <li>Handing a room to yourself no longer announces that you "now own" it.</li>
+      </ul>
+
+      <div class="highlight">
+        <b>Quick recap</b>
+        <p>Hosts run their rooms, guests come and go, and LOGGR keeps the record: <strong>kicks, blocks, hand-overs and settings</strong> with the host's name, <strong>who muted or deafened who</strong>, and whose room every voice log is about.</p>
+      </div>
+      <p><small>The screenshots are recreations of LOGGR's log messages, with made-up names.</small></p>
+    </article>
+  </main>
+  <script src="/js/data/games.js"></script>
+  <script src="/js/data/posts.js"></script>
+  <script src="/js/data/products.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>

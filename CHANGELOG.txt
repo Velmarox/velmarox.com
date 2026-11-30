@@ -5,6 +5,13 @@ Stages: -alpha → -beta at feature-complete → -rc1 when launch-ready → v1.0
 The current version lives in <meta name="version"> in docs/index.html and in the latest entry here.
 Git history is the archive: every release is a commit, and old versions can be checked out from it.
 
+v0.53.0-alpha (2026-11-29)
+- Blog: "SERVR's voice rooms: hosts, guests and the record", on the SERVR bots' v1.15.0: the host/guest idea for
+  SERVR's voice chat, LOGGR's new Voice rooms log (kicks, blocks, hand-overs, settings with the host's name), who
+  server muted or deafened someone, host names in voice logs, less CREATR noise, admin notes and small fixes. Four
+  screenshots (recreations of LOGGR's log messages, made-up names) and a cover in blog/servr-hosts-and-guests/.
+- "CREATR: greetings, safe claims and full rooms" links to the new post.
+
 v0.52.0-alpha (2026-11-24)
 - Blog: "CREATR: greetings, safe claims and full rooms", a step-by-step post on CREATR v1.14.0 (fully usable rooms,
   the room greeting, claiming without overwriting your settings) with six annotated screenshots and a cover in
