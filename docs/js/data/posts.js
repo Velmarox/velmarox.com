@@ -34,6 +34,12 @@ window.DISCORD = 'https://discord.gg/dcsAHeymNd';
 
 window.POSTS = [
   {
+    slug: 'creatr-mods-and-hidden',
+    title: 'CREATR: room mods and a Hidden from list', date: '2026-12-11', tag: 'Guide',
+    cover: '/blog/creatr-mods-and-hidden/cover.jpg',
+    excerpt: "Pick trusted mods who can kick, block and permit in your room, and hide your room from just the people you choose."
+  },
+  {
     slug: 'servr-hosts-and-guests',
     title: "SERVR's voice rooms: hosts, guests and the record", date: '2026-11-29', tag: 'Update',
     cover: '/blog/servr-hosts-and-guests/cover.jpg',

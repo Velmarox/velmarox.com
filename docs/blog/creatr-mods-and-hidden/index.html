@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="version" content="v0.54.0-alpha">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>CREATR: room mods and a Hidden from list | VRX Games</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:ital,wght@0,400;0,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <!-- meta -->
+  <link rel="canonical" href="https://velmarox.com/blog/creatr-mods-and-hidden/">
+  <meta name="description" content="Pick trusted mods who can kick, block and permit in your room, and hide your room from just the people you choose.">
+  <meta property="og:site_name" content="VRX Games">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://velmarox.com/blog/creatr-mods-and-hidden/">
+  <meta property="og:title" content="CREATR: room mods and a Hidden from list | VRX Games">
+  <meta property="og:description" content="Pick trusted mods who can kick, block and permit in your room, and hide your room from just the people you choose.">
+  <meta property="og:image" content="https://velmarox.com/blog/creatr-mods-and-hidden/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /meta -->
+</head>
+<body data-page="post" data-slug="creatr-mods-and-hidden">
+  <main>
+    <article id="post-content">
+      <p>CREATR, the bot that gives everyone their own voice room on SERVR, has two new lists: <b>Mods</b>, for trusted people who help you run your room, and <b>Hidden from</b>, for people you'd rather not see your room at all. Here's how both work. New to CREATR? Start with <a href="/blog/creatr-guide/">How to use CREATR</a>.</p>
+
+      <h2>Give your room some mods</h2>
+      <p>Mods are people you trust to keep an eye on your room. You pick them, and they only count for your room, nowhere else on the server. A mod can:</p>
+      <ul>
+        <li>👢 <b>Kick</b> people out of the room.</li>
+        <li>⛔ <b>Block</b> people, or unblock them.</li>
+        <li>✅ <b>Permit</b> people, so they can always get in.</li>
+        <li>🚪 Always get in themselves, even when the room is locked.</li>
+      </ul>
+      <p>That's all. Mods can't rename your room, lock it, change the limit or any other setting, hide it from anyone, or hand it to someone else. They also can't kick or block you or your other mods.</p>
+      <ol class="steps">
+        <li><span>Open your room's controls (press <b>⚙️ Room Settings</b> in the room's chat, or type <code>/room</code>) and press <b>🛡️ Mods</b>.</span></li>
+        <li><span>Pick up to 25 people in the box. That's it: they're your mods. Press <b>◀️ Back to settings</b> to get back to the rest of your controls.</span></li>
+        <li><span>Your mods are listed on the room's card. They open their controls the same way you do: <b>⚙️ Room Settings</b> or <code>/room</code>.</span></li>
+        <li><span>They get a smaller panel with just <b>👢 Kick</b>, <b>Permitted</b> and <b>Blocked</b>.</span></li>
+      </ol>
+      <a href="owner-panel.png"><img src="owner-panel.png" alt="Step 1: the room controls, with the new Mods button highlighted at the bottom."></a>
+      <a href="mods-page.png"><img src="mods-page.png" alt="Step 2: the Mods page, explaining what mods can do, with Jules picked as a mod."></a>
+      <a href="room-card.png"><img src="room-card.png" alt="Step 3: the room's card, listing Mara as the owner and Jules as a mod, with the Room Settings button highlighted."></a>
+      <a href="mod-panel.png"><img src="mod-panel.png" alt="Step 4: what Jules sees, a smaller panel with a Kick button and the Permitted and Blocked boxes."></a>
+      <p>If a mod kicks or blocks someone, that person's message says which mod did it, and LOGGR's room log shows both the mod and you, the host. Your mods come back with you: like everything else in your controls, the list is saved for the next room you make.</p>
+
+      <h2>Hide your room from certain people</h2>
+      <p><b>🙈 Hide</b> hides your room from everyone. <b>Hidden from</b> hides it from just the people you pick. For them, your room isn't in the channel list at all, so they can't join it either. Everyone else sees it as normal.</p>
+      <ol class="steps">
+        <li><span>In your room's controls, press <b>🙈 Hidden from</b>.</span></li>
+        <li><span>Pick who shouldn't see your room. Press <b>◀️ Back to settings</b> when you're done.</span></li>
+      </ol>
+      <a href="owner-hidden.png"><img src="owner-hidden.png" alt="Step 1: the room controls, with the Hidden from button highlighted."></a>
+      <a href="hidden-page.png"><img src="hidden-page.png" alt="Step 2: the Hidden from page, with Rook picked."></a>
+      <p>If someone you pick is in the room right then, they're disconnected, and CREATR doesn't send them a message about it. Only you can see and change this list: your mods can't.</p>
+
+      <h2>One list per person</h2>
+      <p>There are four people lists now: <b>Mods</b>, <b>Permitted</b>, <b>Blocked</b> and <b>Hidden from</b>. Each person can only be on one of them, and the last one you put them on wins. Block one of your mods, for example, and they stop being a mod.</p>
+
+      <div class="highlight">
+        <b>Quick recap</b>
+        <p><strong>🛡️ Mods</strong> are trusted people who can kick, block and permit in your room, and nothing else. <strong>🙈 Hidden from</strong> takes your room out of the channel list for the people you pick. Both are saved for your next room.</p>
+      </div>
+      <p><small>The screenshots are recreations of CREATR's panels, with made-up names.</small></p>
+    </article>
+  </main>
+  <script src="/js/data/games.js"></script>
+  <script src="/js/data/posts.js"></script>
+  <script src="/js/data/products.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>
