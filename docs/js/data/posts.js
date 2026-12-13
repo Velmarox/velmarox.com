@@ -15,6 +15,8 @@
 //   date     "YYYY-MM-DD"
 //   tag      short label: "Devlog", "Update", "Release", "Thoughts" ...
 //   game     optional: a game slug; the post then also shows on that game's page
+//   section  optional: "servr" also lists the post on /blog/servr/, the page for SERVR's Discord bots
+//            (CREATR, LOGGR, SINGR and anything else written for that server); give every bot post this
 //   excerpt  one or two sentences for the card
 //   cover    optional image, 16:9
 //   sample   true = placeholder; delete once real posts are in
@@ -34,25 +36,25 @@ window.DISCORD = 'https://discord.gg/dcsAHeymNd';
 
 window.POSTS = [
   {
-    slug: 'creatr-mods-and-hidden',
+    slug: 'creatr-mods-and-hidden', section: 'servr',
     title: 'CREATR: room mods and a Hidden from list', date: '2026-12-11', tag: 'Guide',
     cover: '/blog/creatr-mods-and-hidden/cover.jpg',
     excerpt: "Pick trusted mods who can kick, block and permit in your room, and hide your room from just the people you choose."
   },
   {
-    slug: 'servr-hosts-and-guests',
+    slug: 'servr-hosts-and-guests', section: 'servr',
     title: "SERVR's voice rooms: hosts, guests and the record", date: '2026-11-29', tag: 'Update',
     cover: '/blog/servr-hosts-and-guests/cover.jpg',
     excerpt: "Hosts run their rooms, guests come and go, and LOGGR now keeps the record: kicks, blocks and hand-overs with the host's name, and who muted who."
   },
   {
-    slug: 'creatr-update',
+    slug: 'creatr-update', section: 'servr',
     title: 'CREATR: greetings, safe claims and full rooms', date: '2026-11-24', tag: 'Guide',
     cover: '/blog/creatr-update/cover.jpg',
     excerpt: 'Three CREATR updates, step by step: rooms you can fully use, a greeting at the top of your room, and taking over a room without losing your own settings.'
   },
   {
-    slug: 'creatr-guide',
+    slug: 'creatr-guide', section: 'servr',
     title: 'How to use CREATR', date: '2026-11-12', tag: 'Guide',
     cover: '/blog/creatr-guide/cover.jpg',
     excerpt: 'Your own Discord voice room in one click: make it, lock it, hide it, pick who gets in. Plus the new kick and block messages.'

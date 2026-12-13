@@ -37,6 +37,7 @@ docs/
   blog/index.html         all posts
   blog/<slug>/            one folder per post: the post text lives in its index.html
   blog/_template/         copy this to start a new post
+  blog/servr/             SERVR page: every post with section: 'servr' (the SERVR Discord bots); linked from the blog
   devlog/index.html       devlog page: blog posts tagged "Devlog" + every game's `log` entries; linked from the blog
   news/                   same as blog, for short announcements (news/_template/ to start one)
   shop/index.html         product grid with type filters; images go in shop/img/
@@ -74,7 +75,8 @@ add new category names to `CATEGORIES` at the top of games.js.
 
 ## Writing a blog post
 
-1. Add an entry at the top of `docs/js/data/posts.js` (title, date, tag, excerpt; `game` to link it to a game).
+1. Add an entry at the top of `docs/js/data/posts.js` (title, date, tag, excerpt; `game` to link it to a game;
+   `section: 'servr'` for a post about the SERVR Discord bots, which also lists it on `/blog/servr/`).
 2. Copy `docs/blog/_template/` to `docs/blog/<slug>/`, set `data-slug`, write the post inside `<article>`.
 
 ## Comments
