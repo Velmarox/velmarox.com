@@ -36,6 +36,12 @@ window.DISCORD = 'https://discord.gg/dcsAHeymNd';
 
 window.POSTS = [
   {
+    slug: 'creatr-panel-pages', section: 'servr',
+    title: 'CREATR: every list gets its own page', date: '2026-12-13', tag: 'Guide',
+    cover: '/blog/creatr-panel-pages/cover.jpg',
+    excerpt: "Permitted and Blocked open their own pages, the controls are three rows of buttons, mods get one row, and the panel stops waiting on Discord."
+  },
+  {
     slug: 'creatr-mods-and-hidden', section: 'servr',
     title: 'CREATR: room mods and a Hidden from list', date: '2026-12-11', tag: 'Guide',
     cover: '/blog/creatr-mods-and-hidden/cover.jpg',
