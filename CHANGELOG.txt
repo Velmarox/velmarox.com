@@ -5,6 +5,15 @@ Stages: -alpha → -beta at feature-complete → -rc1 when launch-ready → v1.0
 The current version lives in <meta name="version"> in docs/index.html and in the latest entry here.
 Git history is the archive: every release is a commit, and old versions can be checked out from it.
 
+v0.55.0-alpha (2026-12-13)
+- Blog: a SERVR page at /blog/servr/ with every post about the SERVR Discord server's bots (CREATR, LOGGR, SINGR),
+  newest first: "How to use CREATR", "CREATR: greetings, safe claims and full rooms", "SERVR's voice rooms: hosts,
+  guests and the record" and "CREATR: room mods and a Hidden from list". A post joins it with section: 'servr' in
+  posts.js; those posts stay in the blog list too, carry a SERVR tag, and their crumbs and "More from SERVR" point
+  to the page.
+- The blog page opens it from a second banner under the devlog one (docs/assets/brand/servr-banner.jpg, the three
+  bots' icons; source in art/brand/servr-banner.html).
+
 v0.54.0-alpha (2026-12-11)
 - Blog: "CREATR: room mods and a Hidden from list", a step-by-step post on CREATR v1.16.0 (room mods who can kick,
   block and permit; the Hidden from list; one list per person) with six annotated screenshots and a cover in

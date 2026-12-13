@@ -13,6 +13,9 @@
   var WRITING = POSTS.filter(function (p) { return p.type !== 'news'; });
   var BLOG = WRITING.filter(function (p) { return !isDevlog(p); });
   var DEVLOG = WRITING.filter(isDevlog);
+  // Posts with section: 'servr' (SERVR's Discord bots) also get their own page, /blog/servr/, and stay in the blog list.
+  function isServr(p) { return p.type !== 'news' && p.section === 'servr'; }
+  var SERVR = WRITING.filter(isServr);
   var NEWS = POSTS.filter(function (p) { return p.type === 'news'; });
   var PRODUCTS = window.PRODUCTS || [];
   var SHOP_OPEN = window.SHOP_OPEN !== false;
@@ -90,7 +93,7 @@
     return '<li><a class="card post-card" href="' + postUrl(p) + '"><div class="card-in">' +
       '<div class="card-img">' + img(p.cover || (g && (g.thumb || g.banner)), p.title, 'Cover') +
       '<div class="badge-row"><span class="tag solid">' + esc(p.tag || 'Post') + '</span>' +
-      (g ? '<span class="tag">' + esc(g.title) + '</span>' : '') + '</div></div>' +
+      (g ? '<span class="tag">' + esc(g.title) + '</span>' : '') + (isServr(p) ? '<span class="tag">SERVR</span>' : '') + '</div></div>' +
       '<div class="card-body"><span class="date">' + date(p.date) + '</span>' +
       '<h3>' + esc(p.title) + '</h3>' +
       (p.excerpt ? '<p class="ex">' + esc(p.excerpt) + '</p>' : '') +
@@ -141,7 +144,7 @@
     return f ? gameUrl(f) : '/games/';
   }
   function chrome() {
-    var cur = { game: 'games', devlog: 'blog' }[page] || page;
+    var cur = { game: 'games', devlog: 'blog', servr: 'blog' }[page] || page;
     if (page === 'game' && findGame(slug) && isTool(findGame(slug))) cur = 'tools';
     if (page === 'post') {
       var me = POSTS.filter(function (p) { return p.slug === slug; })[0];
@@ -438,12 +441,25 @@
     LISTED.forEach(function (g) { (g.log || []).forEach(function (l) { out.push({ g: g, date: l.date, text: l.text }); }); });
     return out.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   }
+  // A wide banner on the blog page that opens one of its sub-pages (the devlog, SERVR).
+  function subBanner(cls, href, tag, title, line, btn) {
+    return '<div class="panel dev-link"><div class="panel-in"><a class="dev-banner ' + cls + '" href="' + href + '"><span class="tag y">' + tag + '</span>' +
+      '<b>' + title + '</b><small>' + line + '</small><span class="btn yellow">' + btn + '</span></a></div></div>';
+  }
   function blog() {
     var latest = [DEVLOG[0] && DEVLOG[0].date, updates()[0] && updates()[0].date].filter(Boolean).sort().pop();
     postList(BLOG, 'Blog', 'The <em>blog</em>', 'Thoughts and whatever else is on my mind.',
-      '<div class="panel dev-link"><div class="panel-in"><a class="dev-banner" href="/devlog/"><span class="tag y">Devlog</span>' +
-        '<b>The devlog</b><small>Build notes and every update to every game and tool' + (latest ? ' · last entry ' + date(latest) : '') + '</small>' +
-        '<span class="btn yellow">Open the devlog</span></a></div></div>');
+      subBanner('', '/devlog/', 'Devlog', 'The devlog', 'Build notes and every update to every game and tool' + (latest ? ' · last entry ' + date(latest) : ''), 'Open the devlog') +
+      (SERVR.length ? subBanner('servr-banner', '/blog/servr/', 'Discord', 'SERVR', 'Guides and updates for the SERVR bots: CREATR, LOGGR and SINGR · last post ' + date(SERVR[0].date), 'Open SERVR') : ''));
+  }
+  // Every post about the SERVR Discord server's bots, newest first. Its link is /blog/servr/.
+  function servr() {
+    $('main').innerHTML =
+      '<div class="wrap"><div class="page-head"><div class="crumbs"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a><span>/</span>SERVR</div>' +
+      '<h1><em>SERVR</em> bots</h1><p>Every guide and update for the bots on the SERVR Discord server: CREATR (make your own voice room), ' +
+        'LOGGR (the server\'s logs) and SINGR (music). Newest first.</p></div>' +
+      '<section class="sec">' + secHead('SERVR posts') +
+        (SERVR.length ? '<ul class="posts">' + SERVR.map(postCard).join('') + '</ul>' : '<p class="empty-note">No SERVR posts yet.</p>') + '</section></div>';
   }
   function devlog() {
     var log = updates();
@@ -526,18 +542,20 @@
     var idx = POSTS.indexOf(p);
     var isNews = p.type === 'news';
     var isDev = isDevlog(p);
-    var others = (isNews ? NEWS : isDev ? DEVLOG : BLOG).filter(function (x) { return x !== p; }).slice(0, 3);
+    var isServ = !isDev && isServr(p);
+    var others = (isNews ? NEWS : isDev ? DEVLOG : isServ ? SERVR : BLOG).filter(function (x) { return x !== p; }).slice(0, 3);
     var wrap = document.createElement('div');
     wrap.className = 'wrap';
     wrap.innerHTML =
-      '<header class="post-head"><div class="crumbs"><a href="/">Home</a><span>/</span>' + (isNews ? '<a href="/news/">News</a>' : '<a href="/blog/">Blog</a>' + (isDev ? '<span>/</span><a href="/devlog/">Devlog</a>' : '')) + '</div>' +
-        '<div class="tags"><span class="tag solid">' + esc(p.tag || 'Post') + '</span>' + (g ? '<a class="tag" href="' + gameUrl(g) + '">' + esc(g.title) + '</a>' : '') + '</div>' +
+      '<header class="post-head"><div class="crumbs"><a href="/">Home</a><span>/</span>' + (isNews ? '<a href="/news/">News</a>' : '<a href="/blog/">Blog</a>' + (isDev ? '<span>/</span><a href="/devlog/">Devlog</a>' : isServ ? '<span>/</span><a href="/blog/servr/">SERVR</a>' : '')) + '</div>' +
+        '<div class="tags"><span class="tag solid">' + esc(p.tag || 'Post') + '</span>' + (g ? '<a class="tag" href="' + gameUrl(g) + '">' + esc(g.title) + '</a>' : '') +
+        (isServr(p) ? '<a class="tag" href="/blog/servr/">SERVR</a>' : '') + '</div>' +
         '<h1>' + esc(p.title || document.title) + '</h1>' +
         '<div class="post-meta"><span>' + date(p.date) + '</span></div></header>' +
       (p.cover ? '<div class="post-cover screen"><div class="screen-in">' + img(p.cover, '') + '</div></div>' : '') +
       '<div class="post-body"></div>' +
       '<section class="sec comments">' + secHead('Comments') + '<div id="comments"></div></section>' +
-      (others.length ? '<section class="sec">' + secHead(isNews ? 'More news' : isDev ? 'More devlog' : 'More posts', isNews ? ['All news', '/news/'] : isDev ? ['Devlog', '/devlog/'] : ['All posts', '/blog/']) + '<ul class="posts">' + others.map(postCard).join('') + '</ul></section>' : '');
+      (others.length ? '<section class="sec">' + secHead(isNews ? 'More news' : isDev ? 'More devlog' : isServ ? 'More from SERVR' : 'More posts', isNews ? ['All news', '/news/'] : isDev ? ['Devlog', '/devlog/'] : isServ ? ['All SERVR posts', '/blog/servr/'] : ['All posts', '/blog/']) + '<ul class="posts">' + others.map(postCard).join('') + '</ul></section>' : '');
     article.classList.add('prose');
     $('.post-body', wrap).appendChild(article);
     main.appendChild(wrap);
@@ -551,6 +569,6 @@
   }
 
   chrome();
-  ({ home: home, games: games, tools: tools, game: game, blog: blog, devlog: devlog, news: news, post: post,
+  ({ home: home, games: games, tools: tools, game: game, blog: blog, devlog: devlog, servr: servr, news: news, post: post,
      shop: shop, '404': notFound }[page] || function () {})();
 })();

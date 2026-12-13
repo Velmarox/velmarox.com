@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8">
+<!--
+  The SERVR banner on the blog page (docs/assets/brand/servr-banner.jpg, 1800x360), in the style of devlog-banner.jpg:
+  dark on the left where the text sits, the three bots' icons on the right. The icons are the bots' own, copied from
+  Discord_Bots/Icons. Render with headless Edge, then save as JPG (as tools/build_banners.ps1 does):
+    msedge --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1800,360
+           --screenshot=servr-banner.png file:///.../art/brand/servr-banner.html
+-->
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1800px; height: 360px; overflow: hidden; }
+body { position: relative; background: #141418; font-family: "Segoe UI", sans-serif; }
+.red {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, #141418 0%, #141418 42%, rgba(20,20,24,0) 62%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 1px, transparent 1px 40px),
+    radial-gradient(ellipse at 74% 50%, #6a0d1a 0%, #4a0a14 45%, #2a0a0f 80%);
+}
+.bots { position: absolute; left: 960px; top: 38px; display: flex; gap: 40px; }
+.bot { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.bot img { width: 220px; height: 220px; }
+.bot span { font: italic 900 30px "Segoe UI"; letter-spacing: .18em; color: #f2f2f4; }
+.bot:nth-child(2) span { color: #f5e400; }
+.stripe { position: absolute; left: 960px; right: 0; bottom: 0; height: 18px; background: repeating-linear-gradient(-45deg, #f5e400 0 16px, #0b0b0d 16px 32px); }
+</style>
+<div class="red"></div>
+<div class="bots">
+  <div class="bot"><img src="CREATR_Icon.svg"><span>CREATR</span></div>
+  <div class="bot"><img src="LOGGR_Icon.svg"><span>LOGGR</span></div>
+  <div class="bot"><img src="SINGR_Icon.svg"><span>SINGR</span></div>
+</div>
+<div class="stripe"></div>

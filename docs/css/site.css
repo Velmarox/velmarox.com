@@ -436,8 +436,11 @@ img { display: block; max-width: 100%; }
 .dev-banner small { max-width: 44ch; font: 600 0.85rem/1.4 var(--cond); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
 .dev-banner .btn { margin-top: 8px; }
 .dev-banner:hover .btn { background: #fff35a; transform: translateY(-1px); }
+.dev-link + .dev-link { margin-top: 14px; }
+.servr-banner { background-image: url(/assets/brand/servr-banner.jpg); }
 @media (max-width: 760px) {
   .dev-banner { background-image: linear-gradient(rgba(20,20,24,0.84), rgba(20,20,24,0.84)), url(/assets/brand/devlog-banner.jpg); padding: 22px 20px; }
+  .servr-banner { background-image: linear-gradient(rgba(20,20,24,0.84), rgba(20,20,24,0.84)), url(/assets/brand/servr-banner.jpg); }
 }
 
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
