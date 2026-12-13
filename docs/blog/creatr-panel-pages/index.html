@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="version" content="v0.56.0-alpha">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>CREATR: every list gets its own page | VRX Games</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Saira:ital,wght@0,400;0,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <!-- meta -->
+  <link rel="canonical" href="https://velmarox.com/blog/creatr-panel-pages/">
+  <meta name="description" content="Permitted and Blocked open their own pages, the controls are three rows of buttons, mods get one row, and the panel stops waiting on Discord.">
+  <meta property="og:site_name" content="VRX Games">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://velmarox.com/blog/creatr-panel-pages/">
+  <meta property="og:title" content="CREATR: every list gets its own page | VRX Games">
+  <meta property="og:description" content="Permitted and Blocked open their own pages, the controls are three rows of buttons, mods get one row, and the panel stops waiting on Discord.">
+  <meta property="og:image" content="https://velmarox.com/blog/creatr-panel-pages/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /meta -->
+</head>
+<body data-page="post" data-slug="creatr-panel-pages">
+  <main>
+    <article id="post-content">
+      <p>CREATR, the bot that gives everyone their own voice room on SERVR, has a tidier control panel. Permitted and Blocked now open their own pages, the same way Mods and Hidden from already did, so the main panel is just buttons. The panel also answers faster when you click. New to CREATR? Start with <a href="/blog/creatr-guide/">How to use CREATR</a>.</p>
+
+      <h2>Every list gets its own page</h2>
+      <p>Your room's controls are now three rows of buttons, with no boxes to pick people in:</p>
+      <ul>
+        <li><b>Settings:</b> 🔒 Lock, 🙈 Hide, 🤐 Lock chat, ✏️ Rename and 👥 Limit.</li>
+        <li><b>Actions:</b> 🎚️ Bitrate, 👢 Kick, 📝 Greeting, 🔁 Transfer and ♻️ Reset.</li>
+        <li><b>People lists:</b> 🛡️ Mods, ✅ Permitted, ⛔ Blocked and 🙈 Hidden from. If you claimed someone else's room, 📥 Use my settings is on this row too.</li>
+      </ul>
+      <p>The top half of the panel is the same as before: your room's settings and who's on each list.</p>
+      <ol class="steps">
+        <li><span>Open your room's controls (press <b>⚙️ Room Settings</b> in the room's chat, or type <code>/room</code>) and press <b>✅ Permitted</b> or <b>⛔ Blocked</b>.</span></li>
+        <li><span>The list's page says what the list does and who's on it now. Pick people in the box. You stay on the page, so you can pick a few in a row, then press <b>◀️ Back to settings</b>.</span></li>
+      </ol>
+      <a href="owner-panel.png"><img src="owner-panel.png" alt="Step 1: the room controls as three rows of buttons, with Permitted and Blocked highlighted on the bottom row."></a>
+      <a href="permitted-page.png"><img src="permitted-page.png" alt="Step 2: the Permitted page, explaining the list, with Kit picked."></a>
+      <a href="blocked-page.png"><img src="blocked-page.png" alt="The Blocked page, explaining the list, with Dex picked."></a>
+      <p>What the two lists do hasn't changed:</p>
+      <ul>
+        <li>✅ <b>Permitted</b> people can always join, even while the room is locked, and can talk in its chat when the chat is locked.</li>
+        <li>⛔ <b>Blocked</b> people can see the room but can never join it. If someone you block is in the room right then, they're disconnected and get a private message saying so.</li>
+      </ul>
+
+      <h2>For mods</h2>
+      <p>If you're a mod of someone's room, your panel is now one row: <b>👢 Kick</b>, <b>✅ Permitted</b> and <b>⛔ Blocked</b>. Permitted and Blocked open the same pages the owner sees, and <b>◀️ Back to settings</b> takes you back to your mod panel.</p>
+      <ol class="steps" style="counter-reset: s 2">
+        <li><span>What Jules, a mod, sees when they open the room's controls.</span></li>
+        <li><span>On a mod's page, the note at the bottom is a reminder that the owner's mods, and anyone the owner hid the room from, are the owner's call. Back goes to the mod panel.</span></li>
+      </ol>
+      <a href="mod-panel.png"><img src="mod-panel.png" alt="Step 3: the mod panel, one row with Kick, Permitted and Blocked."></a>
+      <a href="mod-blocked-page.png"><img src="mod-blocked-page.png" alt="Step 4: the Blocked page as a mod sees it, with the Back to settings button highlighted."></a>
+
+      <h2>Less lag</h2>
+      <p>The panel used to wait for Discord to finish changing the room before it showed your click. Now:</p>
+      <ul>
+        <li>⚡ <b>The panel changes the moment you click.</b> The change to the room goes out at the same time. If Discord turns the change down, you get a private note saying so.</li>
+        <li>🔁 <b>Quick clicks are merged.</b> Lock, unlock, hide, show in a hurry, and CREATR sends one change with your newest settings instead of queuing every click behind Discord's limits.</li>
+        <li>✏️ <b>Renames only go out when the name actually changes.</b> Discord only allows 2 renames every 10 minutes, and a rename stuck waiting used to hold up every other change to that room.</li>
+        <li>👢 <b>Kicks happen all at once.</b> Kicking, the messages that go with it, and disconnecting people you've blocked or hidden the room from no longer happen one person at a time.</li>
+      </ul>
+      <p>One fix came with it: a change you made could sometimes be undone a moment later by Discord catching up on an older change. That can't happen any more.</p>
+
+      <div class="highlight">
+        <b>Quick recap</b>
+        <p>Your controls are <strong>three rows of buttons</strong>. <strong>✅ Permitted</strong> and <strong>⛔ Blocked</strong> open their own pages, like <strong>🛡️ Mods</strong> and <strong>🙈 Hidden from</strong>. Mods get one row: Kick, Permitted, Blocked. And the panel no longer waits on Discord.</p>
+      </div>
+      <p><small>The screenshots are recreations of CREATR's panels, with made-up names.</small></p>
+    </article>
+  </main>
+  <script src="/js/data/games.js"></script>
+  <script src="/js/data/posts.js"></script>
+  <script src="/js/data/products.js"></script>
+  <script src="/js/site.js"></script>
+</body>
+</html>

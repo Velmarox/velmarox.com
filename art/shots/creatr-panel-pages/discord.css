@@ -1,0 +1,39 @@
+/* Recreations of CREATR's Discord panels for blog screenshots. Rendered at 2x by render.ps1.
+   Made-up names only. Each page sets its own body height. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 760px; background: #313338; color: #dbdee1; font: 16px/1.375 "Segoe UI", "gg sans", sans-serif; overflow: hidden; }
+.top { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid #26272b; }
+.top .room { font-weight: 600; color: #f2f3f5; font-size: 16px; }
+.top .sub { color: #949ba4; font-size: 14px; }
+.msg { display: flex; gap: 16px; padding: 16px 16px 8px; }
+.ava { width: 40px; height: 40px; flex: none; border-radius: 50%; }
+.ava.bot { border-radius: 0; }
+.body { flex: 1; min-width: 0; }
+.who { display: flex; align-items: center; gap: 6px; }
+.who b { color: #f2f3f5; font-weight: 600; }
+.app { background: #5865f2; color: #fff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
+.time { color: #949ba4; font-size: 12px; margin-left: 4px; }
+.embed { margin-top: 4px; max-width: 520px; background: #2b2d31; border-left: 4px solid #5865f2; border-radius: 4px; padding: 10px 16px 14px 12px; }
+.embed h3 { color: #f2f3f5; font-size: 16px; font-weight: 600; margin: 2px 0 6px; }
+.embed p { font-size: 14px; margin-bottom: 6px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; }
+.f { font-size: 14px; }
+.f.wide { grid-column: 1 / -1; }
+.f b { display: block; color: #f2f3f5; font-weight: 600; }
+.foot { margin-top: 8px; color: #b5bac1; font-size: 12px; }
+.m { background: rgba(88,101,242,.3); color: #c9cdfb; border-radius: 3px; padding: 0 2px; }
+i.none { font-style: italic; }
+.row { display: flex; gap: 8px; margin-top: 8px; position: relative; }
+.btn { height: 32px; padding: 0 14px; border-radius: 3px; background: #4e5058; color: #fff; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.btn.ok { background: #248046; } .btn.no { background: #da373c; } .btn.pri { background: #5865f2; }
+.sel { margin-top: 8px; max-width: 520px; height: 40px; background: #1e1f22; border: 1px solid #1e1f22; border-radius: 4px; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #949ba4; font-size: 14px; position: relative; }
+.sel::after { content: "⌄"; margin-left: auto; color: #b5bac1; font-size: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; color: #dbdee1; }
+.chip .dot { width: 20px; height: 20px; border-radius: 50%; display: inline-block; }
+.only { color: #949ba4; font-size: 12px; margin-top: 8px; }
+.only a { color: #00a8fc; text-decoration: none; }
+/* The step callouts: a yellow ring on what to press and a numbered label. */
+.hl { outline: 3px solid #f5e400; outline-offset: 3px; border-radius: 4px; box-shadow: 0 0 0 9px rgba(245,228,0,.18); }
+.tag { position: absolute; background: #f5e400; color: #0b0b0d; font: italic 900 15px "Segoe UI", sans-serif; letter-spacing: .02em; text-transform: uppercase; padding: 7px 12px 7px 8px; display: flex; align-items: center; gap: 8px; box-shadow: 3px 3px 0 #000; white-space: nowrap; z-index: 3; }
+.tag .n { width: 22px; height: 22px; border-radius: 50%; background: #0b0b0d; color: #f5e400; font: normal 800 13px "Segoe UI"; display: grid; place-items: center; }
+.sys { padding: 4px 16px 4px 72px; color: #949ba4; font-size: 14px; }
